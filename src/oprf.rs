@@ -73,8 +73,7 @@ impl<CS: CipherSuite> OprfClient<CS> {
     /// DH-OPRF.
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer then [`u16::MAX`], or
-    /// if it hashes to the identity element.
+    /// [`Error::Input`] if the `input` hashes to the identity element.
     pub fn blind<R: TryCryptoRng>(
         input: &[u8],
         blinding_factor_rng: &mut R,
@@ -93,8 +92,7 @@ impl<CS: CipherSuite> OprfClient<CS> {
     /// on the validity of the blinding factor!
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer then [`u16::MAX`], or
-    /// if it hashes to the identity element.
+    /// [`Error::Input`] if the `input` hashes to the identity element.
     #[cfg(any(feature = "danger", test))]
     pub fn deterministic_blind_unchecked(
         input: &[u8],
@@ -119,7 +117,7 @@ impl<CS: CipherSuite> OprfClient<CS> {
     /// DH-OPRF, in which the client unblinds the server's message.
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer then [`u16::MAX`].
+    /// [`Error::Input`] if the `input` is longer than [`u16::MAX`].
     pub fn finalize(
         &self,
         input: &[u8],
@@ -196,7 +194,7 @@ impl<CS: CipherSuite> OprfServer<CS> {
     /// Computes the output of the OPRF on the server side
     ///
     /// # Errors
-    /// [`Error::Input`]  if the `input` is longer then [`u16::MAX`].
+    /// [`Error::Input`]  if the `input` is longer than [`u16::MAX`].
     pub fn evaluate(&self, input: &[u8]) -> Result<Output<<CS as CipherSuite>::Hash>> {
         let input_element = hash_to_group::<CS>(input, Mode::Oprf)?;
         if CS::Group::is_identity_elem(input_element).into() {

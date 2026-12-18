@@ -476,7 +476,7 @@ impl<L: ArraySize> Dst<L> {
 
         assert!(
             L::USIZE + dst_2.len() <= u16::MAX.into(),
-            "constructed DST longer then {}",
+            "constructed DST longer than {}",
             u16::MAX
         );
 

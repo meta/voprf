@@ -75,8 +75,7 @@ impl<CS: CipherSuite> VoprfClient<CS> {
     /// DH-OPRF.
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer then [`u16::MAX`], or
-    /// if it hashes to the identity element.
+    /// [`Error::Input`] if the `input` hashes to the identity element.
     pub fn blind<R: TryCryptoRng>(
         input: &[u8],
         blinding_factor_rng: &mut R,
@@ -95,8 +94,7 @@ impl<CS: CipherSuite> VoprfClient<CS> {
     /// on the validity of the blinding factor!
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer then [`u16::MAX`], or
-    /// if it hashes to the identity element.
+    /// [`Error::Input`] if the `input` hashes to the identity element.
     #[cfg(any(feature = "danger", test))]
     pub fn deterministic_blind_unchecked(
         input: &[u8],
@@ -124,7 +122,7 @@ impl<CS: CipherSuite> VoprfClient<CS> {
     /// DH-OPRF, in which the client unblinds the server's message.
     ///
     /// # Errors
-    /// - [`Error::Input`] if the `input` is empty or longer then [`u16::MAX`].
+    /// - [`Error::Input`] if the `input` is longer than [`u16::MAX`].
     /// - [`Error::ProofVerification`] if the `proof` failed to verify.
     pub fn finalize(
         &self,
@@ -146,11 +144,11 @@ impl<CS: CipherSuite> VoprfClient<CS> {
     ///
     /// # Errors
     /// - [`Error::Batch`] if the number of `clients` and `messages` don't match
-    ///   or is longer then [`u16::MAX`].
+    ///   or is longer than [`u16::MAX`].
     /// - [`Error::ProofVerification`] if the `proof` failed to verify.
     ///
     /// The resulting messages can each fail individually with [`Error::Input`]
-    /// if the `input` is empty or longer then [`u16::MAX`].
+    /// if the `input` is longer than [`u16::MAX`].
     pub fn batch_finalize<'a, I, II, IC, IM>(
         inputs: &'a II,
         clients: &'a IC,
@@ -272,7 +270,7 @@ impl<CS: CipherSuite> VoprfServer<CS> {
     ///
     /// # Errors
     /// [`Error::Batch`] if the number of `blinded_elements` and
-    /// `evaluation_elements` don't match or is longer then [`u16::MAX`]
+    /// `evaluation_elements` don't match or is longer than [`u16::MAX`]
     #[cfg(feature = "alloc")]
     pub fn batch_blind_evaluate<'a, R: TryCryptoRng, I>(
         &self,
@@ -321,7 +319,7 @@ impl<CS: CipherSuite> VoprfServer<CS> {
     ///
     /// # Errors
     /// [`Error::Batch`] if the number of `blinded_elements` and
-    /// `evaluation_elements` don't match or is longer then [`u16::MAX`]
+    /// `evaluation_elements` don't match or is longer than [`u16::MAX`]
     pub fn batch_blind_evaluate_finish<
         'a,
         'b,
@@ -362,7 +360,7 @@ impl<CS: CipherSuite> VoprfServer<CS> {
     /// Computes the output of the POPRF on the server side
     ///
     /// # Errors
-    /// [`Error::Input`]  if the `input` is longer then [`u16::MAX`].
+    /// [`Error::Input`]  if the `input` is longer than [`u16::MAX`].
     pub fn evaluate(&self, input: &[u8]) -> Result<Output<<CS as CipherSuite>::Hash>> {
         let input_element = hash_to_group::<CS>(input, Mode::Voprf)?;
         if CS::Group::is_identity_elem(input_element).into() {

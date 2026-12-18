@@ -6,6 +6,10 @@
   (thanks to [UneBaguette](https://github.com/UneBaguette) for #164)
 * Fixed `PoprfServer::evaluate` with `None` info to match the interactive
   protocol; its output for `None` changes (resolves #166)
+* `deserialize` now rejects trailing bytes and requires an exact-length input,
+  and client `blind` rejects inputs that hash to the identity element (thanks to
+  [UneBaguette](https://github.com/UneBaguette) for #165)
+* Corrected docs that said empty or long inputs are rejected
 
 ## 0.6.0-pre.2 (November 5, 2026)
 Migrate to the RustCrypto 0.14 / `hybrid-array` ecosystem (thanks to

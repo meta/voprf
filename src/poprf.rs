@@ -75,8 +75,7 @@ impl<CS: CipherSuite> PoprfClient<CS> {
     /// DH-OPRF.
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer than [`u16::MAX`], or
-    /// if it hashes to the identity element.
+    /// [`Error::Input`] if the `input` hashes to the identity element.
     pub fn blind<R: TryCryptoRng>(
         input: &[u8],
         blinding_factor_rng: &mut R,
@@ -95,8 +94,7 @@ impl<CS: CipherSuite> PoprfClient<CS> {
     /// on the validity of the blinding factor!
     ///
     /// # Errors
-    /// [`Error::Input`] if the `input` is empty or longer than [`u16::MAX`], or
-    /// if it hashes to the identity element.
+    /// [`Error::Input`] if the `input` hashes to the identity element.
     #[cfg(any(feature = "danger", test))]
     pub fn deterministic_blind_unchecked(
         input: &[u8],
@@ -125,7 +123,7 @@ impl<CS: CipherSuite> PoprfClient<CS> {
     ///
     /// # Errors
     /// - [`Error::Info`] if the `info` is longer than `u16::MAX`.
-    /// - [`Error::Input`] if the `input` is empty or longer than [`u16::MAX`].
+    /// - [`Error::Input`] if the `input` is longer than [`u16::MAX`].
     /// - [`Error::Protocol`] if the protocol fails and can't be completed.
     /// - [`Error::ProofVerification`] if the `proof` failed to verify.
     pub fn finalize(
@@ -158,7 +156,7 @@ impl<CS: CipherSuite> PoprfClient<CS> {
     /// - [`Error::ProofVerification`] if the `proof` failed to verify.
     ///
     /// The resulting messages can each fail individually with [`Error::Input`]
-    /// if the `input` is empty or longer than [`u16::MAX`].
+    /// if the `input` is longer than [`u16::MAX`].
     pub fn batch_finalize<'a, II: 'a + Iterator<Item = &'a [u8]> + ExactSizeIterator, IC, IM>(
         inputs: II,
         clients: &'a IC,
@@ -344,7 +342,7 @@ impl<CS: CipherSuite> PoprfServer<CS> {
     ///
     /// # Errors
     /// [`Error::Batch`] if the number of `blinded_elements` and
-    /// `prepared_evaluation_elements` don't match or is longer then
+    /// `prepared_evaluation_elements` don't match or is longer than
     /// [`u16::MAX`]
     pub fn batch_blind_evaluate_finish<
         'a,
@@ -391,7 +389,7 @@ impl<CS: CipherSuite> PoprfServer<CS> {
     /// Computes the output of the VOPRF on the server side
     ///
     /// # Errors
-    /// [`Error::Input`]  if the `input` is longer then [`u16::MAX`].
+    /// [`Error::Input`]  if the `input` is longer than [`u16::MAX`].
     pub fn evaluate(
         &self,
         input: &[u8],

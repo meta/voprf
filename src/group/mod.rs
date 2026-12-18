@@ -71,8 +71,8 @@ where
     /// Transforms a password and domain separation tag (DST) into a curve point
     ///
     /// # Errors
-    /// [`Error::Input`](crate::Error::Input) if the `input` is empty or longer
-    /// then [`u16::MAX`].
+    /// [`Error::Input`](crate::Error::Input) if the `input` is longer than
+    /// [`u16::MAX`].
     fn hash_to_curve<H>(input: &[&[u8]], dst: &[&[u8]]) -> Result<Self::Elem, InternalError>
     where
         H: BlockSizeUser + Default + FixedOutput + HashMarker,
@@ -82,8 +82,8 @@ where
     /// Hashes a slice of pseudo-random bytes to a scalar
     ///
     /// # Errors
-    /// [`Error::Input`](crate::Error::Input) if the `input` is empty or longer
-    /// then [`u16::MAX`].
+    /// [`Error::Input`](crate::Error::Input) if the `input` is longer than
+    /// [`u16::MAX`].
     fn hash_to_scalar<H>(input: &[&[u8]], dst: &[&[u8]]) -> Result<Self::Scalar, InternalError>
     where
         H: BlockSizeUser + Default + FixedOutput + HashMarker,
